@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #242424;
+    background-color: #ffffff;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .container-wc {
+    @apply max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-forest text-white font-medium text-sm px-6 py-3 rounded-lg hover:bg-forest-dark transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-charcoal/25 text-charcoal bg-white font-medium text-sm px-6 py-3 rounded-lg hover:border-forest hover:text-forest transition-colors duration-200;
+  }
+
+  .input-wc {
+    @apply w-full rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest/30 transition-colors;
+  }
+}
+
+/* Custom subtle range slider */
+input[type='range'].wc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #183d2b;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].wc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #183d2b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+input[type='range'].wc-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #183d2b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Dual-thumb price slider matching Shop reference */
+input[type='range'].wc-range-dual {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+}
+
+input[type='range'].wc-range-dual::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #183d2b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+input[type='range'].wc-range-dual::-moz-range-thumb {
+  pointer-events: auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #183d2b;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Hide scrollbars cleanly where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
