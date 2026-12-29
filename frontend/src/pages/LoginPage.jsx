@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { loginUser } from '../store/authSlice';
 import { syncGuestCartOnLogin } from '../store/cartSlice';
 import { fetchWishlist } from '../store/wishlistSlice';
@@ -39,12 +39,12 @@ export default function LoginPage() {
           <div className="absolute inset-0 bg-forest/55 p-8 flex flex-col justify-end text-white">
             <h2 className="font-serif text-3xl font-bold leading-tight">Welcome Back to WoodCraft</h2>
             <p className="text-sm text-white/80 mt-2">
-              Manage your orders, wishlist, saved addresses, or sign in as Administrator to manage products and inventory.
+              Manage your orders, wishlist, saved addresses, and exclusive member offers.
             </p>
           </div>
         </div>
 
-        <div className="md:col-span-7 p-8 sm:p-10">
+        <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
           <h1 className="font-serif text-3xl font-bold text-charcoal">Sign In</h1>
           <p className="text-sm text-charcoal-muted mt-1.5">
             New here?{' '}
@@ -68,7 +68,7 @@ export default function LoginPage() {
                 type="text"
                 required
                 className="input-wc"
-                placeholder="admin or admin@woodcraft.in"
+                placeholder="Enter your username or email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
@@ -88,36 +88,6 @@ export default function LoginPage() {
               {loading ? 'Signing in...' : 'Sign In'} <ArrowRight size={16} />
             </button>
           </form>
-
-          {/* Admin & Customer Quick Fill */}
-          <div className="mt-6 pt-5 border-t border-neutral-100 space-y-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-charcoal-light font-semibold">
-              Demo Credentials (Click to Autofill)
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => setForm({ email: 'admin', password: 'Admin@123' })}
-                className="text-left p-3 rounded-xl border border-forest/30 bg-forest-soft/50 hover:border-forest text-xs transition-colors"
-              >
-                <p className="font-bold text-forest flex items-center gap-1.5">
-                  <ShieldCheck size={14} /> Admin Dashboard
-                </p>
-                <p className="text-charcoal mt-1">Username: <strong>admin</strong></p>
-                <p className="text-charcoal-muted">Email: admin@woodcraft.in</p>
-                <p className="text-charcoal-muted">Password: <strong>Admin@123</strong></p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setForm({ email: 'priya@example.com', password: 'Customer@123' })}
-                className="text-left p-3 rounded-xl border border-neutral-200 hover:border-forest text-xs transition-colors"
-              >
-                <p className="font-bold text-charcoal">Customer Account</p>
-                <p className="text-charcoal-muted mt-1">Email: priya@example.com</p>
-                <p className="text-charcoal-muted">Password: <strong>Customer@123</strong></p>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
