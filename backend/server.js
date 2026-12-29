@@ -27,12 +27,37 @@ const app = express();
 
 // Security & Middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : '*',
-    credentials: true,
-  })
+
+const normalizeOrigin = (url = '') => url.trim().replace(/\/+$/, '');
+const configuredOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map(normalizeOrigin)
+  .filter(Boolean);
+const allowedOrigins = Array.from(
+  new Set([
+    ...configuredOrigins,
+    'http://localhost:5173',
+    'https://ecommydhees.vercel.app',
+  ])
 );
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser tools (curl/health checks) or matching origins
+    if (!origin) return callback(null, true);
+    const clean = normalizeOrigin(origin);
+    if (allowedOrigins.includes(clean) || /^https:\/\/ecommydhees(-[a-z0-9-]+)?\.vercel\.app$/i.test(clean)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV !== 'production') {
